@@ -1,0 +1,83 @@
+/* Login page: role chooser + player/admin forms. Prefixed lg- so it never touches other pages. */
+.lg-view{padding:110px 4vw 40px}
+.lg-view .lg-shell{text-align:left}
+.lg-shell{--ac:#8b6bff;--ac2:#4d8bff;--acink:#fff;width:min(1000px,100%);display:grid;grid-template-columns:1fr 1.08fr;border-radius:30px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.18);background:linear-gradient(145deg,rgba(26,18,70,.78),rgba(8,9,28,.82));-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 0 1px rgba(124,92,255,.12),inset 0 1px 0 rgba(255,255,255,.28);animation:lgIn .6s cubic-bezier(.2,.8,.2,1) both}
+.lg-shell[data-role=admin]{--ac:#f2c94c;--ac2:#e0952b;--acink:#241700}
+@keyframes lgIn{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+
+/* brand side */
+.lg-brand{position:relative;overflow:hidden;padding:46px 38px;display:flex;flex-direction:column;justify-content:center;gap:6px;background:radial-gradient(120% 90% at 0% 0%,rgba(139,107,255,.55),transparent 60%),radial-gradient(100% 80% at 100% 100%,rgba(77,139,255,.4),transparent 60%),linear-gradient(160deg,#2a1b7a,#0d0b2e)}
+.lg-shell[data-role=admin] .lg-brand{background:radial-gradient(120% 90% at 0% 0%,rgba(242,201,76,.38),transparent 60%),radial-gradient(100% 80% at 100% 100%,rgba(224,149,43,.3),transparent 60%),linear-gradient(160deg,#3a2608,#120d08)}
+.lg-brand .gA.m{width:78px;height:75px;margin-bottom:10px;position:relative;z-index:1}
+.lg-brand h1{font-size:clamp(28px,3.2vw,40px);line-height:1.1;margin:0;font-weight:700;position:relative;z-index:1}
+.lg-brand h1 b{background:linear-gradient(90deg,#fff3c0,#f2c94c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lg-view .lg-brand p{color:#d6d0f5;margin:12px 0 22px;max-width:320px;line-height:1.5;position:relative;z-index:1}
+.lg-brand ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;position:relative;z-index:1}
+.lg-brand li{display:flex;align-items:center;gap:12px;font-weight:500;color:#f2efff}
+.lg-brand li span{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+.lg-orb{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;pointer-events:none}
+.lg-orb.o1{width:220px;height:220px;background:#8b6bff;top:-60px;right:-50px;animation:lgFloat 7s ease-in-out infinite}
+.lg-orb.o2{width:200px;height:200px;background:#4d8bff;bottom:-70px;left:-40px;animation:lgFloat 9s ease-in-out infinite reverse}
+.lg-shell[data-role=admin] .lg-orb.o1{background:#f2c94c}.lg-shell[data-role=admin] .lg-orb.o2{background:#e0952b}
+.lg-sym{position:absolute;font-size:26px;font-weight:700;opacity:.22;pointer-events:none;animation:lgFloat 6s ease-in-out infinite}
+.lg-sym.s1{top:12%;left:70%;color:#5de0a1}.lg-sym.s2{top:70%;left:78%;color:#ff6b88;animation-delay:-2s}.lg-sym.s3{top:84%;left:42%;color:#7aa8ff;animation-delay:-4s}.lg-sym.s4{top:30%;left:86%;color:#f08fe0;animation-delay:-1s}
+@keyframes lgFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+/* form side */
+.lg-panel{padding:44px 42px;display:flex;align-items:center;min-height:520px}
+.lg-step{width:100%;animation:lgStep .4s ease both}
+@keyframes lgStep{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.lg-view .lg-panel h2{font-size:clamp(26px,3vw,34px);margin:0 0 6px;font-weight:700}
+.lg-eyebrow{margin:0 0 8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#bda9ff!important;font-weight:600}
+.lg-sub{margin:0 0 22px;color:#b7b4d6!important}
+
+/* role cards */
+.lg-roles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lg-role{--c1:#8b6bff;--c2:#4d8bff;text-align:left;color:#fff;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:8px;padding:20px 18px 16px;border-radius:20px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.lg-role.admin{--c1:#f2c94c;--c2:#e0952b}
+.lg-role:hover,.lg-role:focus-visible{transform:translateY(-4px);border-color:var(--c1);background:rgba(255,255,255,.09);box-shadow:0 14px 34px rgba(0,0,0,.4),0 0 26px color-mix(in srgb,var(--c1) 35%,transparent);outline:none}
+.lg-ri{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 8px 20px color-mix(in srgb,var(--c1) 45%,transparent)}
+.lg-role.admin .lg-ri{color:#241700}
+.lg-role strong{font-size:20px;margin-top:6px}
+.lg-role em{font-style:normal;font-size:13.5px;line-height:1.45;color:#b7b4d6;min-height:58px}
+.lg-go{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--c1);margin-top:2px}
+.lg-role:hover .lg-go svg{transform:translateX(4px)}.lg-go svg{transition:transform .2s}
+
+/* back + tabs */
+.lg-back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:#b7b4d6;font:inherit;font-size:14px;cursor:pointer;padding:0;margin-bottom:16px}
+.lg-back:hover{color:#fff}
+.lg-tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;margin-bottom:22px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.lg-tabs i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 6px 18px color-mix(in srgb,var(--ac) 45%,transparent);transition:transform .3s cubic-bezier(.3,.8,.3,1)}
+.lg-tabs[data-on=admin] i{transform:translateX(100%)}
+.lg-tabs button{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px;border:0;background:none;color:#cfcbee;font:inherit;font-weight:600;font-size:14.5px;cursor:pointer;border-radius:999px;transition:color .25s}
+.lg-tabs button.on{color:var(--acink)}
+
+/* fields */
+.lg-form label{display:block;font-size:13px;color:#b7b4d6;margin:16px 0 7px;font-weight:500}
+.lg-field{position:relative;display:flex;align-items:center}
+.lg-fi{position:absolute;left:15px;display:grid;color:#9d98c8;pointer-events:none}
+.lg-field input{width:100%;padding:14px 46px 14px 46px;font:inherit;font-size:15px;color:#fff;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(5,6,22,.6);outline:none;transition:border-color .2s,box-shadow .2s}
+.lg-field input::placeholder{color:#7d79a6}
+.lg-field input:focus{border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 25%,transparent)}
+.lg-field:focus-within .lg-fi{color:var(--ac)}
+.lg-eye{position:absolute;right:8px;display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:10px;background:none;color:#9d98c8;cursor:pointer}
+.lg-eye:hover{color:#fff;background:rgba(255,255,255,.1)}
+.lg-form.bad{animation:lgShake .4s}
+@keyframes lgShake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.lg-form.bad .lg-field input{border-color:#ff7a8a}
+.lg-err{min-height:22px;margin-top:10px;font-size:13.5px;color:#ff9aa6}
+.lg-submit{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:6px;padding:15px 20px;border:0;border-radius:14px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;color:var(--acink);background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 12px 28px color-mix(in srgb,var(--ac) 40%,transparent);transition:transform .15s,box-shadow .2s,filter .2s}
+.lg-submit:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.lg-submit:active{transform:none}.lg-submit:disabled{opacity:.7;cursor:wait}
+.lg-hint{margin:16px 0 0;font-size:13px;line-height:1.5;color:#9d98c8!important;text-align:center}
+
+@media(max-width:860px){
+  .lg-shell{grid-template-columns:1fr;max-width:520px}
+  .lg-brand{padding:28px 26px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 16px}
+  .lg-brand .gA.m{width:50px;height:48px;margin:0}
+  .lg-brand h1{font-size:24px;flex:1;min-width:180px}
+  .lg-brand p,.lg-brand ul{display:none}
+  .lg-panel{padding:28px 22px;min-height:0}
+  .lg-roles{grid-template-columns:1fr}.lg-role em{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){.lg-shell,.lg-step,.lg-orb,.lg-sym,.lg-form.bad{animation:none}}
